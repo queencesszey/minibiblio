@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des livres{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Liste des livres</h1>
+        <a href="{{ path('livre_new') }}" class="btn btn-primary">+ Ajouter un livre</a>
+    </div>
+
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-auto">
+            <select name="categorie" class="form-select">
+                <option value="">Toutes les catégories</option>
+                {% for categorie in categories %}
+                    <option value="{{ categorie.id }}" {{ categorieChoisie and categorieChoisie.id == categorie.id ? 'selected' }}>
+                        {{ categorie.nom }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-auto"><button class="btn btn-outline-secondary">Filtrer</button></div>
+    </form>
+
+    <table class="table table-striped align-middle">
+        <thead>
+        <tr><th>Titre</th><th>Auteur</th><th>Catégorie</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for livre in livres %}
+            <tr>
+                <td>{{ livre.titre }}</td>
+                <td>{{ livre.auteur }}</td>
+                <td>{{ livre.categorie.nom }}</td>
+                <td class="text-end">
+                    <a href="{{ path('livre_show', {id: livre.id}) }}" class="btn btn-sm btn-outline-primary">Voir</a>
+                    <a href="{{ path('livre_edit', {id: livre.id}) }}" class="btn btn-sm btn-outline-secondary">Modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4" class="text-center text-muted">Aucun livre pour le moment.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

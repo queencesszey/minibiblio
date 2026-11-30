@@ -1,0 +1,5 @@
+<form method="post" action="{{ path('livre_delete', {id: livre.id}) }}"
+      onsubmit="return confirm('Supprimer définitivement ce livre ?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ livre.id) }}">
+    <button class="btn btn-danger">Supprimer</button>
+</form>

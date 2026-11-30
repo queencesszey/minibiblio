@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ livre.titre }}{% endblock %}
+
+{% block body %}
+    <h1>{{ livre.titre }}</h1>
+
+    <dl class="row">
+        <dt class="col-sm-3">Auteur</dt>    <dd class="col-sm-9">{{ livre.auteur }}</dd>
+        <dt class="col-sm-3">Année</dt>     <dd class="col-sm-9">{{ livre.annee }}</dd>
+        <dt class="col-sm-3">Catégorie</dt> <dd class="col-sm-9">{{ livre.categorie.nom }}</dd>
+        <dt class="col-sm-3">Résumé</dt>    <dd class="col-sm-9">{{ livre.resume ?: 'Aucun résumé.' }}</dd>
+    </dl>
+
+    <div class="d-flex gap-2">
+        <a href="{{ path('livre_index') }}" class="btn btn-secondary">Retour</a>
+        <a href="{{ path('livre_edit', {id: livre.id}) }}" class="btn btn-primary">Modifier</a>
+        {{ include('livre/_delete_form.html.twig') }}
+    </div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ livre.titre }}{% endblock %}
+
+{% block body %}
+    <h1>Modifier « {{ livre.titre }} »</h1>
+    {{ include('livre/_form.html.twig', {bouton: 'Enregistrer les modifications'}) }}
+    <div class="mt-3">{{ include('livre/_delete_form.html.twig') }}</div>
+{% endblock %}
