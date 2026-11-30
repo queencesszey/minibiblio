@@ -1,0 +1,99 @@
+### MiniBiblio — tests de l'API REST
+### Pré-requis : serveur lancé (symfony serve -d) et une catégorie existante.
+
+@baseUrl = http://127.0.0.1:8000/api
+@categorieId = 1
+
+### 1. Créer un livre -> 201
+POST {{baseUrl}}/livres
+Content-Type: application/json
+
+{
+    "titre": "Le Petit Prince",
+    "auteur": "Antoine de Saint-Exupéry",
+    "annee": 1943,
+    "resume": "Un aviateur rencontre un petit prince venu d'une autre planète.",
+    "categorieId": {{categorieId}}
+}
+
+> {% client.global.set("livreId", response.body.id); %}
+
+### 2. Liste des livres -> 200
+GET {{baseUrl}}/livres
+
+### 3. Liste filtrée par catégorie -> 200
+GET {{baseUrl}}/livres?categorie={{categorieId}}
+
+### 4. Détail du livre créé -> 200
+GET {{baseUrl}}/livres/{{livreId}}
+
+### 5. Détail d'un livre inexistant -> 404
+GET {{baseUrl}}/livres/99999
+
+### 6. Créer avec des données invalides -> 400
+POST {{baseUrl}}/livres
+Content-Type: application/json
+
+{
+    "titre": "",
+    "auteur": "",
+    "annee": 1200,
+    "categorieId": {{categorieId}}
+}
+
+### 7. Créer avec une catégorie inexistante -> 400
+POST {{baseUrl}}/livres
+Content-Type: application/json
+
+{
+    "titre": "Livre fantôme",
+    "auteur": "Personne",
+    "annee": 2000,
+    "categorieId": 99999
+}
+
+### 8. Corps qui n'est pas du JSON -> 400
+POST {{baseUrl}}/livres
+Content-Type: application/json
+
+ceci n'est pas du JSON
+
+### 9. Modifier le livre -> 200
+PUT {{baseUrl}}/livres/{{livreId}}
+Content-Type: application/json
+
+{
+    "titre": "Le Petit Prince (édition illustrée)",
+    "auteur": "Antoine de Saint-Exupéry",
+    "annee": 1943,
+    "resume": "Nouvelle édition avec les aquarelles de l'auteur.",
+    "categorieId": {{categorieId}}
+}
+
+### 10. Modifier avec des données invalides -> 400
+PUT {{baseUrl}}/livres/{{livreId}}
+Content-Type: application/json
+
+{
+    "titre": "Le Petit Prince",
+    "auteur": "Antoine de Saint-Exupéry",
+    "annee": 3000,
+    "categorieId": {{categorieId}}
+}
+
+### 11. Modifier un livre inexistant -> 404
+PUT {{baseUrl}}/livres/99999
+Content-Type: application/json
+
+{
+    "titre": "X",
+    "auteur": "Y",
+    "annee": 2000,
+    "categorieId": {{categorieId}}
+}
+
+### 12. Supprimer le livre -> 204
+DELETE {{baseUrl}}/livres/{{livreId}}
+
+### 13. Supprimer à nouveau (il n'existe plus) -> 404
+DELETE {{baseUrl}}/livres/{{livreId}}
