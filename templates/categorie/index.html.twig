@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catégories{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Catégories</h1>
+        <a href="{{ path('categorie_new') }}" class="btn btn-primary">+ Nouvelle catégorie</a>
+    </div>
+
+    <ul class="list-group">
+        {% for categorie in categories %}
+            <li class="list-group-item d-flex justify-content-between">
+                <a href="{{ path('livre_index', {categorie: categorie.id}) }}">{{ categorie.nom }}</a>
+                <span class="badge bg-secondary">{{ categorie.livres|length }} livre(s)</span>
+            </li>
+        {% else %}
+            <li class="list-group-item text-muted">Aucune catégorie. Commence par en créer une !</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
