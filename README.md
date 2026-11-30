@@ -15,7 +15,7 @@ Application Symfony 7.4 de gestion de livres, accessible :
 
 ```bash
 # 1. Cloner le projet
-git clone <URL_DU_DEPOT> minibiblio
+git clone https://github.com/queencesszey/minibiblio.git minibiblio
 cd minibiblio
 
 # 2. Installer les dépendances
